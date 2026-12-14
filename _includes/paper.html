@@ -3,10 +3,11 @@
   {% assign kind = 'short' %}
 {% endif %}
 {% assign name = pub.title | split: ':' | first %}
+{% assign paper_id = pub.anchor | default: pub.project %}
 <article class="jl-entry" data-paper-type="{{ kind }}"
-    {% if pub.project %}id="paper-{{ pub.project }}" tabindex="-1" aria-labelledby="title-{{ pub.project }}"{% endif %}>
+    {% if paper_id %}id="paper-{{ paper_id }}" tabindex="-1" aria-labelledby="title-{{ paper_id }}"{% endif %}>
   <div id="pub-{{ pub.title | slugify }}">
-    <h4 {% if pub.project %}id="title-{{ pub.project }}"{% endif %}>{{ pub.title | escape }}</h4>
+    <h4 {% if paper_id %}id="title-{{ paper_id }}"{% endif %}>{{ pub.title | escape }}</h4>
     <p class="jl-meta">{{ pub.authors }}</p>
     <p class="jl-venue-row"><span class="jl-venue-badge">{{ pub.display_venue | default: pub.venue | escape }}</span></p>
     {% if kind == 'short' %}

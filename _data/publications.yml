@@ -101,6 +101,7 @@
       type: Conference
       pdf: https://dl.acm.org/doi/pdf/10.1145/3643832.3661891
       doi: 10.1145/3643832.3661891
+      anchor: maestro
       image: ./assets/img/mobisys24.png
       bibtex: "@inproceedings{lee2024maestro,
   title={Maestro: The Analysis-Simulation Integrated Framework for Mixed Reality},
