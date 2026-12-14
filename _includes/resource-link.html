@@ -1,0 +1,5 @@
+<a class="jl-link-mark{% if include.icon == 'library' %} jl-link-publisher{% endif %}{% if include.label == 'YouTube' %} jl-youtube{% endif %}"
+   href="{{ include.url | escape }}" target="_blank" rel="noopener"
+   {% if include.name %}aria-label="{{ include.label }} — {{ include.name | escape }}"{% endif %}>
+  <svg class="jl-link-icon" aria-hidden="true" focusable="false"><use href="#jl-mark-{{ include.icon }}"></use></svg><span>{{ include.label }}</span>
+</a>

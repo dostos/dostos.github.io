@@ -3,6 +3,7 @@
     - title: "SpatialBlend: Relational Reconstruction for Cross-Space Presence in Heterogeneous Spaces"
       authors: <strong>Jingyu Lee</strong>, Dongho Han, Jinmyeong Kim, Youngki Lee
       venue_short: UIST
+      display_venue: "ACM Symposium on User Interface Software and Technology (UIST)"
       provider: ACM
       venue: Proceedings of the ACM Symposium on User Interface Software and Technology (UIST), 2026.
       type: Conference
@@ -13,7 +14,10 @@
           - src: ./assets/img/spatialblend_app.jpg
             caption: "A walkthrough of the system in use: two users in different rooms move through one shared activity (watering a plant, walking to the chessboard, then playing chess together), each seeing the other as a spatially adapted avatar in their own space."
       video: https://www.youtube.com/watch?v=3TWBkZOWY_4
-      page: https://github.com/snuhcs/spatialblend
+      doi: 10.1145/3830398.3830690
+      project: spatialblend
+      page: https://github.com/snuhcs/spatialblend#readme
+      code: https://github.com/snuhcs/spatialblend#code
       bibtex: "@inproceedings{lee2026spatialblend,
   title={SpatialBlend: Relational Reconstruction for Cross-Space Presence in Heterogeneous Spaces},
   author={Lee, Jingyu and Han, Dongho and Kim, Jinmyeong and Lee, Youngki},
@@ -21,9 +25,23 @@
   year={2026}
 }"
 
+    - title: "MemoryReplay: Affective Playback of Captured Moments"
+      authors: HyunA Seo, Kyungjin Lee, Hyunsoo Kim, <strong>Jingyu Lee</strong>
+      venue_short: UIST
+      display_venue: "ACM Symposium on User Interface Software and Technology (UIST)"
+      provider: ACM
+      venue: ACM Symposium on User Interface Software and Technology (UIST), 2026.
+      type: Student Innovation Contest
+      doi: 10.1145/3830397.3841313
+      pdf: https://hyunaseo.github.io/pdfs/MemoryReplay(UIST2026%20SIC).pdf
+      award: People’s Choice Award
+      award_url: https://uist.acm.org/2026/awards/#student-innovation-contest
+
     - title: "How Physics Fidelity Shapes Perceived Plausibility in Mixed Reality: A Case Study of Bounce Behavior"
       authors: Hyunsoo Kim, <strong>Jingyu Lee</strong>, Rajesh Balan, Youngki Lee
+      doi: 10.1109/TVCG.2026.3747532
       venue_short: TVCG
+      display_venue: "IEEE International Symposium on Mixed and Augmented Reality (ISMAR) (Published in TVCG)"
       provider: IEEE
       venue: IEEE Transactions on Visualization and Computer Graphics (TVCG), 2026. Presented at IEEE ISMAR 2026 (TVCG journal track).
       type: Journal
@@ -40,6 +58,7 @@
     - title: "Probing Ambient Co-Presence as Social Infrastructure: First Encounters with Connected Rooms"
       authors: <strong>Jingyu Lee</strong>, Youngki Lee
       venue_short: SocialSys
+      display_venue: "International Workshop on Social Infrastructure Systems (SocialSys)"
       provider: ACM
       venue: Proceedings of the 4th International Workshop on Social Infrastructure Systems (SocialSys), co-located with ACM BuildSys, 2026.
       type: Workshop
@@ -58,6 +77,7 @@
     - title: "Logan: Loss-tolerant Live Video Analytics System"
       authors: Kichang Yang, Minkyung Jeong, Juheon Yi, <strong>Jingyu Lee</strong>, Kyungsoo Park, Youngki Lee
       venue_short: MobiCom
+      display_venue: "ACM International Conference on Mobile Computing and Networking (MobiCom)"
       provider: ACM
       venue: Proceedings of the 31st Annual International Conference on Mobile Computing and Networking, 2024.
       type: Conference
@@ -75,6 +95,7 @@
     - title: "Maestro: The Analysis-Simulation Integrated Framework for Mixed Reality"
       authors: <strong>Jingyu Lee</strong>, Hyunsoo Kim, Minjae Kim, Byung-Gon Chun, and Youngki Lee
       venue_short: MobiSys
+      display_venue: "ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)"
       provider: ACM
       venue: Proceedings of the 22nd Annual International Conference on Mobile Systems, Applications and Services, 2024.
       type: Conference
@@ -94,12 +115,15 @@
     - title: "Band: Coordinated Multi-DNN Inference on Heterogeneous Mobile Processors"
       authors: Joo Seong Jeong*, <strong>Jingyu Lee*</strong>, Donghyun Kim, Changmin Jeon, Changjin Jeong, Youngki Lee, and Byung-Gon Chun
       venue_short: MobiSys
+      display_venue: "ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)"
       provider: ACM
       venue: Proceedings of the 20th Annual International Conference on Mobile Systems, Applications and Services, 2022.
       type: Conference
       pdf: https://dl.acm.org/doi/pdf/10.1145/3498361.3538948
       doi: 10.1145/3498361.3538948
-      code: https://band.snu.ac.kr
+      project: band
+      page: https://band.snu.ac.kr/
+      code: https://github.com/mrsnu/band
       image: ./assets/img/mobisys22.png
       bibtex: "@inproceedings{jeonglee2022band,
   title={Band: coordinated multi-dnn inference on heterogeneous mobile processors},
@@ -114,6 +138,7 @@
     - title: "Liver Segmentation in Abdominal CT Images via Auto-Context Neural Network and Self-Supervised Contour Attention"
       authors: Minyoung Chung, <strong>Jingyu Lee</strong>, Sanguk Park, Chae Eun Lee, Jeongjin Lee, and Yeong-Gil Shin
       venue_short: AIM
+      display_venue: "Artificial Intelligence in Medicine"
       provider: Elsevier
       venue: Artificial Intelligence in Medicine, 2021.
       type: Journal
@@ -133,6 +158,7 @@
     - title: "ParallelFusion: Towards Maximum Utilization of Mobile GPU for DNN Inference"
       authors: <strong>Jingyu Lee</strong>, Yunxin Liu, Youngki Lee
       venue_short: EMDL
+      display_venue: "International Workshop on Embedded and Mobile Deep Learning (EMDL)"
       provider: ACM
       venue: Proceedings of the 5th International Workshop on Embedded and Mobile Deep Learning (in conjunction with MobiSys), 2021.
       type: Workshop
@@ -150,11 +176,12 @@
     - title: "Automatic Registration Between Dental Cone-Beam CT and Scanned Surface via Deep Pose Regression Neural Networks and Clustered Similarities"
       authors: Minyoung Chung, <strong>Jingyu Lee</strong>, Wisoo Song, Youngchan Song, Il-Hyung Yang, Jeongjin Lee, and Yeong-Gil Shin
       venue_short: TMI
+      display_venue: "IEEE Transactions on Medical Imaging"
       provider: IEEE
       venue: IEEE Transactions on Medical Imaging, 2020.
       type: Journal
       pdf: https://arxiv.org/pdf/1907.12250.pdf
-      doi: 10.1109/TMI.2020.3035361
+      doi: 10.1109/TMI.2020.3007520
       image: ./assets/img/tmi20.png
       bibtex: "@article{chung2020automatic,
   title={Automatic registration between dental cone-beam CT and scanned surface via deep pose regression neural networks and clustered similarities},
@@ -170,6 +197,7 @@
     - title: "Deeply Self-Supervised Contour Embedded Neural Network Applied to Liver Segmentation"
       authors: Minyoung Chung, <strong>Jingyu Lee</strong>, Minkyung Lee, Jeongjin Lee, and Yeong-Gil Shin
       venue_short: CMPB
+      display_venue: "Computer Methods and Programs in Biomedicine"
       provider: Elsevier
       venue: Computer Methods and Programs in Biomedicine, 2020.
       type: Journal
@@ -189,6 +217,7 @@
     - title: "Pose-Aware Instance Segmentation Framework from Cone Beam CT Images for Tooth Segmentation"
       authors: Minyoung Chung, Minkyung Lee, Jioh Hong, Sanguk Park, Jusang Lee, <strong>Jingyu Lee</strong>, Il-Hyung Yang, Jeongjin Lee, and Yeong-Gil Shin
       venue_short: CBM
+      display_venue: "Computers in Biology and Medicine"
       provider: Elsevier
       venue: Computers in Biology and Medicine, 2020.
       type: Journal

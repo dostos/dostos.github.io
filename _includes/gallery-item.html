@@ -1,0 +1,40 @@
+{% assign gallery = '/assets/gallery/' | relative_url %}
+{% assign label = item.preview_label | default: item.title | escape %}
+{% if item.group == 'featured' %}{% assign heading = 'h3' %}{% else %}{% assign heading = 'h4' %}{% endif %}
+<article class="jl-work jl-native jl-{{ item.id }}" id="work-{{ item.id }}" tabindex="-1" aria-labelledby="piece-{{ item.id }}">
+  <video class="jl-gallery-video" muted loop playsinline preload="none" poster="{{ gallery }}{{ item.poster }}"
+         aria-label="{{ label }}" {% if item.preview_first == true %}data-first{% endif %}>
+    {% if item.mobile_preview %}<source media="(max-width: 650px)" src="{{ gallery }}{{ item.mobile_preview }}">{% endif %}
+    <source src="{{ gallery }}{{ item.preview }}">
+  </video>
+  <button type="button" class="jl-toggle-film" aria-label="Play {{ label }} preview">
+    <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3L17 10 5 17Z" fill="currentColor"/></svg>
+  </button>
+  {% if item.award %}
+  <a class="jl-game-award" href="{{ item.award_url }}" target="_blank" rel="noopener">
+    <span><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-mark-award"></use></svg> {{ item.award_event }}</span> {{ item.award }}
+  </a>
+  {% endif %}
+  <div class="jl-label">
+    <{{ heading }} class="jl-exhibit-name" id="piece-{{ item.id }}">{{ item.title | escape }}</{{ heading }}>
+    <div class="jl-gallery-links">
+      {% if item.group == 'featured' %}
+        <a href="#paper-{{ item.id }}" class="jl-link-mark" aria-label="Paper — {{ item.title }}"><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-paper-up"></use></svg>Paper</a>
+      {% endif %}
+      {% if item.demo %}
+        <button class="jl-link-mark jl-open-film" type="button" aria-haspopup="dialog"><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-mark-play"></use></svg>Demo</button>
+      {% endif %}
+      {% if item.external_link %}
+        {% assign link_label = item.link_label | default: 'Website' %}
+        {% assign link_icon = item.link_icon | default: 'external' %}
+        {% include resource-link.html url=item.external_link label=link_label icon=link_icon name=item.title %}
+      {% endif %}
+      {% if item.url_code %}
+        {% assign code_label = item.code_label | default: 'Code' %}
+        {% include resource-link.html url=item.url_code label=code_label icon="code" name=item.title %}
+      {% endif %}
+      {% if item.url_video %}{% include resource-link.html url=item.url_video label="YouTube" icon="video" name=item.title %}{% endif %}
+    </div>
+    <p>{{ item.summary | escape }}</p>
+  </div>
+</article>

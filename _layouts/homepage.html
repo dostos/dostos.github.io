@@ -14,620 +14,142 @@
     <link rel="canonical" href="{{ site.canonical }}"/>
     {% endif %}
 
-    <link rel="icon" href="{{ site.favicon }}" type="image/png" />
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="stylesheet" href="./assets/css/redesign.css">
-
+    <link rel="icon" href="{{ site.favicon }}" type="image/jpeg">
+    <link rel="stylesheet" href="{{ '/assets/css/redesign.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script defer src="{{ '/assets/js/homepage.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   </head>
   <body>
-    <!-- Profile Header -->
-    <div class="profile-header">
-      <div class="profile-inner">
-        {% if site.avatar %}
-        <img src="{{ site.avatar }}" alt="avatar" class="profile-avatar" />
-        {% endif %}
-        <div class="profile-info">
-          <h1 class="profile-name">{{ site.title }}</h1>
-          {% if site.position %}
-          <p class="profile-position">{{ site.position }}</p>
-          {% endif %}
-          {% if site.affiliation %}
-          <p class="profile-affiliation">
-            <a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a>
-          </p>
-          {% endif %}
-          {% if site.email %}
-          <p class="profile-email">{{ site.email }}</p>
-          {% endif %}
-          <div class="social-icons">
-            {% if site.google_scholar %}
-            <a href="{{ site.google_scholar }}" title="Google Scholar" aria-label="Google Scholar">
-              <i class="ai ai-google-scholar" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% if site.cv_link %}
-            <a href="{{ site.cv_link }}" title="CV" aria-label="Curriculum Vitae">
-              <i class="ai ai-cv" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% if site.github_link %}
-            <a href="{{ site.github_link }}" title="GitHub" aria-label="GitHub">
-              <i class="fab fa-github" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% if site.linkedin %}
-            <a href="{{ site.linkedin }}" title="LinkedIn" aria-label="LinkedIn">
-              <i class="fab fa-linkedin" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% if site.orcid %}
-            <a href="{{ site.orcid }}" title="ORCID" aria-label="ORCID">
-              <i class="ai ai-orcid" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-            {% if site.twitter %}
-            <a href="{{ site.twitter }}" title="Twitter" aria-label="Twitter">
-              <i class="fab fa-x-twitter" aria-hidden="true"></i>
-            </a>
-            {% endif %}
-          </div>
-        </div>
+<div id="jl-homepage-two-column" aria-label="Jingyu Lee homepage">
+  <svg aria-hidden="true" class="jl-marker-definitions" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="jl-mark-library" viewBox="0 0 24 24"><path d="M4 6v13M9 6v13m5-13 5 12m-5.5.8 5.5-2.3M3 20h12"></path></symbol>
+    <symbol id="jl-mark-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8m-8 4h5"></path></symbol>
+    <symbol id="jl-mark-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"></path></symbol>
+    <symbol id="jl-mark-video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></symbol>
+    <symbol id="jl-mark-award" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v7a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 3 4m10-6h3v2a4 4 0 0 1-3 4"></path></symbol>
+    <symbol id="jl-mark-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m7 0v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path></symbol>
+    <symbol id="jl-mark-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"></path></symbol>
+    <symbol id="jl-paper-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="jl-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    </defs></svg>
+  <div class="jl-mobile-bar">
+    <a href="#profile" aria-label="Jingyu Lee, back to top">Jingyu Lee</a>
+    <button type="button" id="jl-index-toggle" aria-controls="jl-index" aria-expanded="false"><span id="jl-current">Profile</span><span class="jl-index-icon" aria-hidden="true"></span><span class="jl-visually-hidden">Contents</span></button>
+  </div>
+  <nav class="jl-nav" id="jl-index" aria-label="Contents">
+    <div class="jl-rail">
+      <input type="range" class="jl-seek" min="0" max="8" step="any" value="0" aria-label="Scroll through sections" aria-orientation="vertical" aria-valuetext="Profile">
+      <div class="jl-index-list">
+        <a href="#profile">Profile</a>
+        <a href="#education">Education</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#work-spatialblend" class="jl-index-work">SpatialBlend</a>
+        <a href="#work-band" class="jl-index-work">Band</a>
+        <a href="#student-games" class="jl-index-work">Student Games</a>
+        <a href="#systems-tools" class="jl-index-work">Systems &amp; Tools</a>
       </div>
     </div>
-
-    <!-- Tab Navigation -->
-    <nav class="tab-nav" aria-label="Sections">
-      <div class="tab-nav-inner" role="tablist">
-        <div class="tab-indicator" aria-hidden="true"></div>
-        <button class="tab-btn active"
-                role="tab"
-                id="tab-btn-overview"
-                data-tab="overview"
-                aria-selected="true"
-                aria-controls="tab-overview"
-                tabindex="0">Overview</button>
-        <button class="tab-btn"
-                role="tab"
-                id="tab-btn-research"
-                data-tab="research"
-                aria-selected="false"
-                aria-controls="tab-research"
-                tabindex="-1">Research</button>
-        <button class="tab-btn"
-                role="tab"
-                id="tab-btn-projects"
-                data-tab="projects"
-                aria-selected="false"
-                aria-controls="tab-projects"
-                tabindex="-1">Projects</button>
-        <button class="tab-btn"
-                role="tab"
-                id="tab-btn-cv"
-                data-tab="cv"
-                aria-selected="false"
-                aria-controls="tab-cv"
-                tabindex="-1">CV</button>
+  </nav>
+  <div class="jl-layout">
+    <main class="jl-content">
+    <header id="profile" tabindex="-1" class="jl-profile" aria-label="Profile">
+      <img class="jl-avatar" src="{{ site.avatar }}" alt="{{ site.title }}">
+      <h1>{{ site.title }}</h1>
+      <p class="jl-role">{{ site.position }}</p>
+      <a class="jl-school" href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation | replace: ', ', '<br>' }}</a>
+      <div class="jl-bio">{{ content }}</div>
+      <div class="jl-resources">
+        <a href="mailto:{{ site.email | replace: ' (at) ', '@' }}">Email</a>
+        <a href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener">Scholar</a>
+        <a href="{{ site.cv_link | relative_url }}" target="_blank" rel="noopener">CV</a>
       </div>
-    </nav>
+    </header>
 
-    <!-- Year scrubber (Research tab only, desktop only) -->
-    <nav class="year-slider" aria-label="Jump to year" id="year-slider">
-      <ol class="year-slider-list">
-        {% for year_group in site.data.publications %}
-        <li class="year-slider-li">
-          <a href="#year-{{ year_group.year }}"
-             class="year-slider-item"
-             data-year="{{ year_group.year }}"
-             aria-current="false">
-            <span class="year-slider-dot" aria-hidden="true"></span>
-            <span class="year-slider-label">{{ year_group.year }}</span>
-          </a>
-        </li>
+      <section id="education" data-pane="education" aria-labelledby="education-heading" tabindex="-1">
+        <h2 class="jl-section-heading" id="education-heading">Education</h2>
+        {% for edu in site.data.educations %}
+        <article class="jl-experience">
+          <p class="jl-meta jl-when-where">{{ edu.year }}<br>{{ edu.location }}</p>
+          <h3>{{ edu.degree | escape }}</h3>
+          <p><a href="{{ edu.institution_link }}" target="_blank" rel="noopener">{{ edu.institution }}</a>
+            {% if edu.lab %} · {% if edu.lab_link %}<a href="{{ edu.lab_link }}" target="_blank" rel="noopener">{{ edu.lab }}</a>{% else %}{{ edu.lab | escape }}{% endif %}{% endif %}
+          </p>
+          {% if edu.lab_subtitle %}<p class="jl-meta">{{ edu.lab_subtitle }}</p>{% endif %}
+        </article>
         {% endfor %}
-      </ol>
-    </nav>
+      </section>
 
-    <!-- Tab Content -->
-    <main class="tab-content-wrapper">
+      <section id="experiences" data-pane="experiences" aria-labelledby="experiences-heading" tabindex="-1">
+        <h2 class="jl-section-heading" id="experiences-heading">Experiences</h2>
+        {% for job in site.data.experiences %}
+        <article class="jl-experience">
+          <p class="jl-meta jl-when-where">{{ job.period }}<br>{{ job.location }}</p>
+          <h3>{{ job.title }}</h3>
+          <p>{{ job.company }} · {{ job.team | escape }}</p>
+        </article>
+        {% endfor %}
+      </section>
 
-      <!-- ==================== OVERVIEW TAB ==================== -->
-      <div class="tab-content active" id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview" tabindex="0">
 
-        <section class="content-section">
-          <div class="about-intro">
-            <p>
-              I am an experimental computer systems researcher at the <a href="https://hcs.snu.ac.kr">Human-Centered Computer Systems Lab</a>.
-              I envision future applications unconstrained by existing technologies, and realize them by building the supporting systems that make those futures executable &mdash; spanning mobile on-device intelligence, mixed reality frameworks, and spatial telepresence across separate physical spaces.
-              My trajectory here has not been linear: I started as a proud <a href="https://www.digipen.edu/showcase/news/introducing-the-digipen-dragons">DigiPen Dragons</a>, professional game developer working on <a href="https://education.minecraft.net">Minecraft: Education Edition</a> at Microsoft Studios, then turned to medical imaging and 3D vision researcher during my master's.
-            </p>
-            <p>
-              Most of computing pulls people into screens. My research asks the opposite &mdash; how spatial computing can extend computation into physical space, so that it augments rather than displaces our experience of the real world.
-              Realizing this requires a new kind of software platform: one that moves beyond passively sensing or simulating space, toward systems that interact with users and actuate the environment itself.
-              I see this as a bridge between computer systems and architecture &mdash; where built environments are no longer static backgrounds but dynamic structures, co-designed with the computational layer that inhabits them.
-            </p>
-            <p>
-              Outside of research, I'm an avid yogi who enjoys getting lost in the city and in nature.
-            </p>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- ==================== RESEARCH TAB ==================== -->
-      <div class="tab-content" id="tab-research" role="tabpanel" aria-labelledby="tab-btn-research" tabindex="0" hidden>
-
-        {% for year_group in site.data.publications %}
-        <section class="content-section year-section" id="year-{{ year_group.year }}">
-          <h2 class="year-heading">{{ year_group.year }}</h2>
-
-          {% for pub in year_group.papers %}
-          <div class="pub-entry" id="pub-{{ pub.title | slugify }}" style="--i: {{ forloop.index0 }};">
-            <div class="pub-main">
-              <div class="pub-aside">
-                {% if pub.image %}
-                <div class="pub-teaser">
-                  <img src="{{ pub.image }}" alt="{{ pub.title }}">
-                </div>
-                {% endif %}
-                <div class="pub-links">
-                  {% if pub.pdf %}
-                  <a href="{{ pub.pdf }}" class="pub-link" target="_blank" rel="noopener" title="PDF" aria-label="PDF"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-                  {% endif %}
-                  {% if pub.code %}
-                  <a href="{{ pub.code }}" class="pub-link" target="_blank" rel="noopener" title="Code" aria-label="Code"><i class="fas fa-code" aria-hidden="true"></i></a>
-                  {% endif %}
-                  {% if pub.video %}
-                  <a href="{{ pub.video }}" class="pub-link" target="_blank" rel="noopener" title="Video" aria-label="Video"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-                  {% endif %}
-                  {% if pub.page %}
-                  <a href="{{ pub.page }}" class="pub-link" target="_blank" rel="noopener" title="Project Page" aria-label="Project Page"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  {% endif %}
-                  {% if pub.bibtex %}
-                  <button type="button" class="pub-link" data-bibtex="{{ pub.bibtex | escape }}" title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fas fa-quote-right" aria-hidden="true"></i></button>
-                  {% endif %}
-                  {% if pub.doi %}
-                  <a href="https://doi.org/{{ pub.doi }}" class="pub-link" target="_blank" rel="noopener" title="DOI" aria-label="DOI"><i class="ai ai-doi" aria-hidden="true"></i></a>
-                  {% endif %}
-                </div>
-              </div>
-              <div class="pub-body">
-                {% if pub.venue_short %}<span class="pub-venue-tag">{% if pub.provider %}{{ pub.provider }} {% endif %}{{ pub.venue_short }}{% if pub.notes %} <span class="pub-venue-note">({{ pub.notes }})</span>{% endif %}</span>{% endif %}
-                <h3 class="pub-title"><a href="{{ pub.pdf }}">{{ pub.title }}</a></h3>
-                <p class="pub-authors">{{ pub.authors }}</p>
-                <p class="pub-venue">{{ pub.venue }}</p>
-              </div>
-            </div>
-            {% if pub.research_overview %}
-            {% assign ro = pub.research_overview %}
-            <button type="button" class="pub-overview-toggle" aria-expanded="false" aria-controls="figs-{{ pub.title | slugify }}">
-              <span><i class="fas fa-diagram-project" aria-hidden="true"></i> {{ ro.label | default: "Research overview" }}</span>
-              <i class="fas fa-chevron-down pub-overview-chevron" aria-hidden="true"></i>
-            </button>
-            <div class="pub-figures" id="figs-{{ pub.title | slugify }}">
-              <div class="pub-figures-inner">
-                {% if ro.summary %}<p class="pub-overview-text">{{ ro.summary }}</p>{% endif %}
-                {% for fig in ro.figures %}
-                <figure class="pub-fig">
-                  <img src="{{ fig.src }}" alt="{{ pub.title }}: {{ fig.caption }}" loading="lazy">
-                  {% if fig.caption %}<figcaption>{{ fig.caption }}</figcaption>{% endif %}
-                </figure>
-                {% endfor %}
-              </div>
-            </div>
-            {% endif %}
-          </div>
+      <section id="publications" data-pane="publications" aria-labelledby="publications-heading" tabindex="-1">
+        <h2 class="jl-section-heading" id="publications-heading">Publications</h2>
+        <div class="jl-filters" role="group" aria-label="Filter publications by type">
+          <button type="button" class="cursor-interaction" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="cursor-interaction" data-filter="full" aria-pressed="false">Full Papers</button>
+          <button type="button" class="cursor-interaction" data-filter="short" aria-pressed="false">Short Papers &amp; Workshops</button>
+        </div>
+        <span class="jl-visually-hidden" role="status" data-filter-status></span>
+        {% for group in site.data.publications %}
+        <section data-year-group id="year-{{ group.year }}" aria-label="{{ group.year }} publications">
+          <h3 class="jl-year">{{ group.year }}</h3>
+          {% for pub in group.papers %}
+            {% include paper.html %}
           {% endfor %}
-
         </section>
         {% endfor %}
+      </section>
 
-      </div>
-
-      <!-- ==================== PROJECTS TAB ==================== -->
-      <div class="tab-content" id="tab-projects" role="tabpanel" aria-labelledby="tab-btn-projects" tabindex="0" hidden>
-
-        <section class="content-section">
-          <h2 class="section-title">Projects</h2>
-          <div class="projects-grid">
-            {% for project in site.data.projects %}
-            <div class="card card-project" style="--i: {{ forloop.index0 }};">
-              {% if project.image %}
-              <div class="project-image">
-                <img src="{{ project.image }}" alt="{{ project.title }}">
-              </div>
-              {% endif %}
-              <div class="project-details">
-                <h3 class="project-title">{% if project.external_link %}<a href="{{ project.external_link }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</h3>
-                {% if project.role %}<p class="project-role">{{ project.role }}</p>{% endif %}
-                <p class="project-summary">{{ project.summary }}</p>
-                {% if project.highlight %}<p class="project-highlight">{{ project.highlight }}</p>{% endif %}
-                <div class="pub-links">
-                  {% if project.external_link %}<a href="{{ project.external_link }}" class="pub-link" target="_blank" rel="noopener">Project</a>{% endif %}
-                  {% if project.url_code %}<a href="{{ project.url_code }}" class="pub-link" target="_blank" rel="noopener">Code</a>{% endif %}
-                  {% if project.url_pdf %}<a href="{{ project.url_pdf }}" class="pub-link" target="_blank" rel="noopener">PDF</a>{% endif %}
-                  {% if project.url_slides %}<a href="{{ project.url_slides }}" class="pub-link" target="_blank" rel="noopener">Slides</a>{% endif %}
-                  {% if project.url_video %}<a href="{{ project.url_video }}" class="pub-link" target="_blank" rel="noopener">Video</a>{% endif %}
-                </div>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </section>
-
-      </div>
-
-      <!-- ==================== BACKGROUND TAB ==================== -->
-      <div class="tab-content" id="tab-cv" role="tabpanel" aria-labelledby="tab-btn-cv" tabindex="0" hidden>
-
-        <section class="content-section">
-          <h2 class="section-title">Education</h2>
-          {% for edu in site.data.educations %}
-          <div class="card card-education" style="--i: {{ forloop.index0 }};">
-            <div class="card-logo">
-              {% if edu.logo %}<img src="{{ edu.logo }}" alt="{{ edu.institution }} logo">{% endif %}
-              {% if edu.lab_logo %}<img src="{{ edu.lab_logo }}" alt="{{ edu.lab }} logo" class="card-logo-lab">{% endif %}
-              {% unless edu.logo or edu.lab_logo %}<span class="card-logo-monogram">{{ edu.logo_text }}</span>{% endunless %}
-            </div>
-            <div class="card-body">
-              <div class="card-row">
-                <div>
-                  <h3 class="card-title">{{ edu.degree }}</h3>
-                  <p class="card-subtitle">{% if edu.institution_link %}<a href="{{ edu.institution_link }}" target="_blank" rel="noopener">{{ edu.institution }}</a>{% else %}{{ edu.institution }}{% endif %}</p>
-                  {% if edu.lab %}<p class="card-meta">{% if edu.lab_link %}<a href="{{ edu.lab_link }}" target="_blank" rel="noopener">{{ edu.lab }}</a>{% else %}{{ edu.lab }}{% endif %}</p>{% endif %}
-                  {% if edu.lab_subtitle %}<p class="card-lab-sub">{{ edu.lab_subtitle }}</p>{% endif %}
-                  {% if edu.notes %}
-                  <p class="card-note">{{ edu.notes }}</p>
-                  {% endif %}
-                </div>
-                <div class="card-aside">
-                  <span class="card-date">{{ edu.year }}</span>
-                  {% if edu.location %}<span class="card-location"><i class="fas fa-location-dot" aria-hidden="true"></i>{{ edu.location }}</span>{% endif %}
-                </div>
-              </div>
-              {% if edu.examples %}
-              <div class="example-cells">
-                {% for ex in edu.examples %}
-                {% if ex.scroll %}
-                <a class="example-cell tab-link" href="#" data-tab="research" data-scroll="{{ ex.scroll }}">
-                  {% if ex.image %}<img src="{{ ex.image }}" alt="{{ ex.label }}">{% else %}<span class="ex-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>{% endif %}
-                  <span class="ex-label"><span class="ex-name">{{ ex.name }}</span>{% if ex.description %} <span class="ex-desc">- {{ ex.description }}</span>{% endif %}</span>
-                  <i class="fas fa-arrow-right ex-ext" aria-hidden="true"></i>
-                </a>
-                {% else %}
-                <a class="example-cell" href="{{ ex.link }}" target="_blank" rel="noopener">
-                  {% if ex.image %}<img src="{{ ex.image }}" alt="{{ ex.label }}">{% else %}<span class="ex-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>{% endif %}
-                  <span class="ex-label"><span class="ex-name">{{ ex.name }}</span>{% if ex.description %} <span class="ex-desc">- {{ ex.description }}</span>{% endif %}</span>
-                  <i class="fas fa-arrow-up-right-from-square ex-ext" aria-hidden="true"></i>
-                </a>
-                {% endif %}
-                {% endfor %}
-              </div>
-              {% endif %}
-            </div>
-          </div>
+      <section id="projects" data-pane="projects" aria-labelledby="projects-heading" tabindex="-1">
+        <h2 class="jl-section-heading" id="projects-heading">Projects</h2>
+        <div class="jl-works">
+          {% assign items = site.data.projects | where: "group", "featured" %}
+          {% for item in items %}
+            {% include gallery-item.html %}
           {% endfor %}
-        </section>
-
-        <section class="content-section">
-          <h2 class="section-title">Experience</h2>
-          {% for exp in site.data.experiences %}
-          <div class="card card-experience" style="--i: {{ forloop.index0 }};">
-            {% if exp.logo or exp.lab_logo %}
-            <div class="card-logo">
-              {% if exp.logo %}<img src="{{ exp.logo }}" alt="{{ exp.company }} logo">{% endif %}
-              {% if exp.lab_logo %}<img src="{{ exp.lab_logo }}" alt="{{ exp.company }} lab logo" class="card-logo-lab">{% endif %}
+          <section class="jl-collection" id="student-games" tabindex="-1" aria-labelledby="student-games-title">
+            <h3 class="jl-visually-hidden" id="student-games-title">Student Games</h3>
+            <div class="jl-step">
+              <button type="button" aria-label="Previous in Student Games" aria-controls="student-games-row" disabled>←</button>
+              <button type="button" aria-label="Next in Student Games" aria-controls="student-games-row">→</button>
             </div>
-            {% endif %}
-            <div class="card-body">
-              <div class="card-row">
-                <div>
-                  <h3 class="card-title">{{ exp.title }}, {% if exp.company_link %}<a href="{{ exp.company_link }}" target="_blank" rel="noopener">{{ exp.company }}</a>{% else %}{{ exp.company }}{% endif %}</h3>
-                  <p class="card-subtitle">{{ exp.team }}</p>
-                  {% if exp.advisor %}
-                  <p class="card-meta">Advisor: {{ exp.advisor }}</p>
-                  {% endif %}
-                </div>
-                <div class="card-aside">
-                  <span class="card-date">{{ exp.period }}</span>
-                  {% if exp.location %}<span class="card-location"><i class="fas fa-location-dot" aria-hidden="true"></i>{{ exp.location }}</span>{% endif %}
-                </div>
-              </div>
-              {% if exp.notes %}
-              <div class="card-notes">{{ exp.notes | newline_to_br }}</div>
-              {% endif %}
-              {% if exp.examples %}
-              <div class="example-cells">
-                {% for ex in exp.examples %}
-                {% if ex.scroll %}
-                <a class="example-cell tab-link" href="#" data-tab="research" data-scroll="{{ ex.scroll }}">
-                  {% if ex.image %}<img src="{{ ex.image }}" alt="{{ ex.label }}">{% else %}<span class="ex-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>{% endif %}
-                  <span class="ex-label"><span class="ex-name">{{ ex.name }}</span>{% if ex.description %} <span class="ex-desc">- {{ ex.description }}</span>{% endif %}</span>
-                  <i class="fas fa-arrow-right ex-ext" aria-hidden="true"></i>
-                </a>
-                {% else %}
-                <a class="example-cell" href="{{ ex.link }}" target="_blank" rel="noopener">
-                  {% if ex.image %}<img src="{{ ex.image }}" alt="{{ ex.label }}">{% else %}<span class="ex-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></span>{% endif %}
-                  <span class="ex-label"><span class="ex-name">{{ ex.name }}</span>{% if ex.description %} <span class="ex-desc">- {{ ex.description }}</span>{% endif %}</span>
-                  <i class="fas fa-arrow-up-right-from-square ex-ext" aria-hidden="true"></i>
-                </a>
-                {% endif %}
-                {% endfor %}
-              </div>
-              {% endif %}
-            </div>
-          </div>
+            <div class="jl-tiles" id="student-games-row">
+          {% assign items = site.data.projects | where: "group", "student-games" %}
+          {% for item in items %}
+            {% include gallery-item.html %}
           {% endfor %}
-        </section>
-
-        <section class="content-section">
-          <h2 class="section-title">Services</h2>
-          <div class="card card-service" style="--i: 0;">
-            <h3 class="card-title">Journal Reviewers</h3>
-            <ul class="service-list">
-              <li><a href="https://www.ieeetmi.org/">IEEE Transactions on Medical Imaging (TMI)</a></li>
-              <li><a href="https://vtsociety.org/publication/ieee-transactions-vehicular-technology">IEEE Transactions on Vehicular Technology (TVT)</a></li>
-            </ul>
-          </div>
-        </section>
-
-      </div>
-
+            </div>
+          </section>
+          <section class="jl-collection" id="systems-tools" tabindex="-1" aria-labelledby="systems-tools-title">
+            <h3 class="jl-visually-hidden" id="systems-tools-title">Systems &amp; Tools</h3>
+            <div class="jl-step">
+              <button type="button" aria-label="Previous in Systems &amp; Tools" aria-controls="systems-tools-row" disabled>←</button>
+              <button type="button" aria-label="Next in Systems &amp; Tools" aria-controls="systems-tools-row">→</button>
+            </div>
+            <div class="jl-tiles" id="systems-tools-row">
+          {% assign items = site.data.projects | where: "group", "systems-tools" %}
+          {% for item in items %}
+            {% include gallery-item.html %}
+          {% endfor %}
+            </div>
+          </section>
+        </div>
+        <dialog class="jl-film-dialog" aria-label="SpatialBlend full UIST demo">
+            <form method="dialog"><button type="submit" aria-label="Close full demo">×</button></form>
+            <video src="{{ '/assets/gallery/spatialblend-uist.mp4' | relative_url }}" aria-label="SpatialBlend full UIST demo" controls muted playsinline preload="none"></video>
+          </dialog>
+      </section>
     </main>
-
-    <!-- Live region for screen-reader announcements -->
-    <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"
-         style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"></div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <p>&copy; {{ site.title }} {{ 'now' | date: '%Y' }}</p>
-    </footer>
-
-    <script>
-    (function () {
-      'use strict';
-
-      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-      var tabPanels  = Array.prototype.slice.call(document.querySelectorAll('.tab-content'));
-      var indicator  = document.querySelector('.tab-indicator');
-      var srLive     = document.getElementById('sr-live');
-
-      // Move the sliding indicator under the active tab
-      function moveIndicator(activeBtn) {
-        if (!indicator || !activeBtn) return;
-        indicator.style.left = activeBtn.offsetLeft + 'px';
-        indicator.style.width = activeBtn.offsetWidth + 'px';
-      }
-
-      // Re-trigger entrance animations when a panel becomes visible
-      function reAnimate(container) {
-        var items = container.querySelectorAll('.card, .pub-entry');
-        items.forEach(function (el) {
-          el.style.animation = 'none';
-          // Force reflow so the animation replays.
-          /* eslint-disable no-unused-expressions */
-          el.offsetHeight;
-          /* eslint-enable no-unused-expressions */
-          el.style.animation = '';
-        });
-      }
-
-      function activateTab(btn, opts) {
-        opts = opts || {};
-        if (!btn) return;
-        var targetId = 'tab-' + btn.dataset.tab;
-
-        tabButtons.forEach(function (b) {
-          var isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          b.setAttribute('tabindex', isActive ? '0' : '-1');
-        });
-
-        tabPanels.forEach(function (p) {
-          var isActive = p.id === targetId;
-          p.classList.toggle('active', isActive);
-          if (isActive) {
-            p.removeAttribute('hidden');
-          } else {
-            p.setAttribute('hidden', '');
-          }
-        });
-
-        // Expose the active tab on <body> so other UI (e.g. year slider) can react
-        document.body.setAttribute('data-active-tab', btn.dataset.tab);
-
-        var activePanel = document.getElementById(targetId);
-        if (activePanel) reAnimate(activePanel);
-        moveIndicator(btn);
-
-        if (srLive) srLive.textContent = btn.textContent.trim() + ' tab selected';
-
-        if (opts.focus) btn.focus();
-        if (opts.scroll !== false) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-
-      // Seed the initial tab state on <body>
-      var initiallyActive = document.querySelector('.tab-btn.active');
-      if (initiallyActive) {
-        document.body.setAttribute('data-active-tab', initiallyActive.dataset.tab);
-      }
-
-      // Click + keyboard handling for tabs
-      tabButtons.forEach(function (btn, idx) {
-        btn.addEventListener('click', function () {
-          activateTab(btn);
-        });
-
-        btn.addEventListener('keydown', function (e) {
-          var next;
-          switch (e.key) {
-            case 'ArrowRight':
-              next = tabButtons[(idx + 1) % tabButtons.length];
-              e.preventDefault();
-              activateTab(next, { focus: true, scroll: false });
-              break;
-            case 'ArrowLeft':
-              next = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
-              e.preventDefault();
-              activateTab(next, { focus: true, scroll: false });
-              break;
-            case 'Home':
-              e.preventDefault();
-              activateTab(tabButtons[0], { focus: true, scroll: false });
-              break;
-            case 'End':
-              e.preventDefault();
-              activateTab(tabButtons[tabButtons.length - 1], { focus: true, scroll: false });
-              break;
-          }
-        });
-      });
-
-      // In-copy links that switch tab and optionally scroll to an anchor
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('.tab-link');
-        if (!link) return;
-        e.preventDefault();
-        var targetBtn = document.querySelector('.tab-btn[data-tab="' + link.dataset.tab + '"]');
-        if (!targetBtn) return;
-        activateTab(targetBtn);
-        var scrollTo = link.dataset.scroll;
-        if (scrollTo) {
-          setTimeout(function () {
-            var el = document.querySelector('[id*="' + scrollTo + '"]');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 400);
-        }
-      });
-
-      window.addEventListener('load', function () {
-        moveIndicator(document.querySelector('.tab-btn.active'));
-      });
-      window.addEventListener('resize', function () {
-        moveIndicator(document.querySelector('.tab-btn.active'));
-      });
-
-      // Year scrubber (Research tab): highlight the year currently in view
-      var slider = document.getElementById('year-slider');
-      if (slider) {
-        var sliderItems = Array.prototype.slice.call(
-          slider.querySelectorAll('.year-slider-item')
-        );
-        var yearSections = Array.prototype.slice.call(
-          document.querySelectorAll('.year-section')
-        );
-
-        function setActiveYear(year) {
-          sliderItems.forEach(function (item) {
-            item.setAttribute(
-              'aria-current',
-              item.dataset.year === String(year) ? 'true' : 'false'
-            );
-          });
-        }
-
-        if ('IntersectionObserver' in window && yearSections.length) {
-          var yearObserver = new IntersectionObserver(
-            function (entries) {
-              // Only react when the Research tab is actually visible
-              if (document.body.getAttribute('data-active-tab') !== 'research') return;
-              // Of all intersecting years, pick the one closest to the viewport top
-              var visible = entries
-                .filter(function (e) { return e.isIntersecting; })
-                .sort(function (a, b) {
-                  return a.boundingClientRect.top - b.boundingClientRect.top;
-                });
-              if (visible.length) {
-                var year = visible[0].target.id.replace('year-', '');
-                setActiveYear(year);
-              }
-            },
-            {
-              // Section is "active" when it's in the top third of the viewport
-              rootMargin: '-15% 0px -60% 0px',
-              threshold: 0,
-            }
-          );
-          yearSections.forEach(function (s) { yearObserver.observe(s); });
-        }
-
-        // Smooth-scroll on click
-        sliderItems.forEach(function (item) {
-          item.addEventListener('click', function (e) {
-            e.preventDefault();
-            var target = document.getElementById('year-' + item.dataset.year);
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              setActiveYear(item.dataset.year);
-            }
-          });
-        });
-
-        // Default to the first (newest) year until scroll establishes one
-        if (sliderItems.length) {
-          setActiveYear(sliderItems[0].dataset.year);
-        }
-      }
-
-      // BibTeX copy — wire up buttons with [data-bibtex]
-      function showToast(message) {
-        var toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.setAttribute('role', 'status');
-        toast.textContent = message;
-        document.body.appendChild(toast);
-        setTimeout(function () { toast.classList.add('is-leaving'); }, 1800);
-        setTimeout(function () { toast.remove(); }, 2200);
-      }
-
-      document.querySelectorAll('.pub-link[data-bibtex]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var text = btn.getAttribute('data-bibtex') || '';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(
-              function () { showToast('BibTeX copied'); },
-              function () { showToast('Copy failed'); }
-            );
-          } else {
-            // Fallback
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); showToast('BibTeX copied'); }
-            catch (err) { showToast('Copy failed'); }
-            ta.remove();
-          }
-        });
-      });
-
-      // Project-overview accordion: expand/collapse the figures panel
-      document.querySelectorAll('.pub-overview-toggle').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var panel = document.getElementById(btn.getAttribute('aria-controls'));
-          var isOpen = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-          if (panel) panel.classList.toggle('open', !isOpen);
-        });
-      });
-    })();
-    </script>
-
-    {% if site.google_analytics %}
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', '{{ site.google_analytics }}', 'auto');
-      ga('send', 'pageview');
-    </script>
-    {% endif %}
+  </div>
+</div>
   </body>
 </html>

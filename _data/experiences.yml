@@ -2,9 +2,9 @@
   company: Microsoft Research Asia
   company_link: https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/
   logo_text: MSRA
-  period: December 2020 – May 2021
-  team: Heterogeneous and Extreme Computing (HEX) group
-  location: Beijing, China (Virtual)
+  period: Dec 2020 – May 2021
+  team: Heterogeneous and Extreme Computing group
+  location: Beijing, China (Remote)
   advisor: Yunxin Liu & Ting Cao
   examples:
     - name: ParallelFusion
@@ -16,9 +16,9 @@
   company: Microsoft
   company_link: https://www.microsoft.com/
   logo_text: MS
-  period: September 2016 – May 2017
+  period: Sep 2016 – May 2017
   team: Minecraft Education Edition team
-  location: Redmond, Washington, USA
+  location: Redmond, WA, USA
   examples:
     - name: "Minecraft: Education Edition"
       description: "Development & maintenance (Education & Pocket Edition)"

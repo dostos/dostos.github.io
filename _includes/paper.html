@@ -1,0 +1,43 @@
+{% assign kind = 'full' %}
+{% if pub.type == 'Workshop' or pub.type == 'Student Innovation Contest' %}
+  {% assign kind = 'short' %}
+{% endif %}
+{% assign name = pub.title | split: ':' | first %}
+<article class="jl-entry" data-paper-type="{{ kind }}"
+    {% if pub.project %}id="paper-{{ pub.project }}" tabindex="-1" aria-labelledby="title-{{ pub.project }}"{% endif %}>
+  <div id="pub-{{ pub.title | slugify }}">
+    <h4 {% if pub.project %}id="title-{{ pub.project }}"{% endif %}>{{ pub.title | escape }}</h4>
+    <p class="jl-meta">{{ pub.authors }}</p>
+    <p class="jl-venue-row"><span class="jl-venue-badge">{{ pub.display_venue | default: pub.venue | escape }}</span></p>
+    {% if kind == 'short' %}
+    <p class="jl-track-row">
+      <span class="jl-track-label">{{ pub.type }}</span>
+      {% if pub.award %}
+      <span class="jl-award"><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-mark-award"></use></svg>{{ pub.award }}</span>
+      {% endif %}
+    </p>
+    {% endif %}
+    <p class="jl-link-row">
+      {% if pub.doi %}
+        {% assign url = pub.doi | prepend: 'https://doi.org/' %}
+        {% case pub.provider %}
+          {% when 'ACM' %}
+            {% assign url = pub.doi | prepend: 'https://dl.acm.org/doi/' %}
+            {% assign publisher = 'ACM DL' %}
+          {% when 'IEEE' %}{% assign publisher = 'IEEE Xplore' %}
+          {% when 'Elsevier' %}{% assign publisher = 'ScienceDirect' %}
+          {% else %}{% assign publisher = 'DOI' %}
+        {% endcase %}
+        {% include resource-link.html url=url label=publisher icon="library" %}
+      {% endif %}
+      {% if pub.pdf %}{% include resource-link.html url=pub.pdf label="PDF" icon="pdf" %}{% endif %}
+      {% if pub.page %}{% include resource-link.html url=pub.page label="Website" icon="external" name=name %}{% endif %}
+      {% if pub.code %}{% include resource-link.html url=pub.code label="Code" icon="code" %}{% endif %}
+      {% if pub.video %}{% include resource-link.html url=pub.video label="Video" icon="video" %}{% endif %}
+      {% if pub.award_url %}{% include resource-link.html url=pub.award_url label="Award" icon="award" %}{% endif %}
+      {% if pub.project %}
+        <a class="jl-link-mark" href="#work-{{ pub.project }}" aria-label="Project — {{ name }}"><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-down"></use></svg>Project</a>
+      {% endif %}
+    </p>
+  </div>
+</article>
