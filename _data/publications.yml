@@ -1,3 +1,13 @@
+- year: 2027
+  papers:
+    - title: "Grasp-Informed Object Pose Estimation under Hand Occlusion"
+      authors: Jinmyeong Kim, Junbyung Park, <strong>Jingyu Lee</strong>, Youngki Lee
+      venue_short: ICLR
+      display_venue: International Conference on Learning Representations (ICLR)
+      venue: International Conference on Learning Representations (ICLR), 2027.
+      type: Conference
+      status: Accepted
+
 - year: 2026
   papers:
     - title: "SpatialBlend: Relational Reconstruction for Cross-Space Presence in Heterogeneous Spaces"

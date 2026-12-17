@@ -9,7 +9,10 @@
   <div id="pub-{{ pub.title | slugify }}">
     <h4 {% if paper_id %}id="title-{{ paper_id }}"{% endif %}>{{ pub.title | escape }}</h4>
     <p class="jl-meta">{{ pub.authors }}</p>
-    <p class="jl-venue-row"><span class="jl-venue-badge">{{ pub.display_venue | default: pub.venue | escape }}</span></p>
+    <p class="jl-venue-row">
+      <span class="jl-venue-badge">{{ pub.display_venue | default: pub.venue | escape }}</span>
+      {% if pub.status %}<span class="jl-track-label">{{ pub.status | escape }}</span>{% endif %}
+    </p>
     {% if kind == 'short' %}
     <p class="jl-track-row">
       <span class="jl-track-label">{{ pub.type }}</span>
@@ -18,7 +21,7 @@
       {% endif %}
     </p>
     {% endif %}
-    <p class="jl-link-row">
+    {% capture paper_links %}
       {% if pub.doi %}
         {% assign url = pub.doi | prepend: 'https://doi.org/' %}
         {% case pub.provider %}
@@ -39,6 +42,8 @@
       {% if pub.project %}
         <a class="jl-link-mark" href="#work-{{ pub.project }}" aria-label="Project — {{ name }}"><svg class="jl-link-icon" aria-hidden="true"><use href="#jl-down"></use></svg>Project</a>
       {% endif %}
-    </p>
+    {% endcapture %}
+    {% assign paper_links = paper_links | strip %}
+    {% unless paper_links == empty %}<p class="jl-link-row">{{ paper_links }}</p>{% endunless %}
   </div>
 </article>
