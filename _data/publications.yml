@@ -1,12 +1,30 @@
 - year: 2027
   papers:
+    - title: "Proxemic Preservation: A Framework for Presence Translation Across Spaces"
+      authors: <strong>Jingyu Lee</strong>, Jinmyeong Kim, Dongho Han, Youngki Lee
+      venue_short: CHI
+      display_venue: "ACM Conference on Human Factors in Computing Systems (CHI)"
+      provider: ACM
+      venue: ACM Conference on Human Factors in Computing Systems (CHI), 2027.
+      type: Conference
+      status: Conditionally accepted
+
+    - title: "Midas Atelier: Exploring Design Strategies for Mitigating Open-Ended Interaction Errors in AI-Driven VR Games"
+      authors: Minji Kim, <strong>Jingyu Lee</strong>, Youngki Lee
+      venue_short: CHI
+      display_venue: "ACM Conference on Human Factors in Computing Systems (CHI)"
+      provider: ACM
+      venue: ACM Conference on Human Factors in Computing Systems (CHI), 2027.
+      type: Conference
+      status: Conditionally accepted
+
     - title: "Grasp-Informed Object Pose Estimation under Hand Occlusion"
       authors: Jinmyeong Kim, Junbyung Park, <strong>Jingyu Lee</strong>, Youngki Lee
       venue_short: ICLR
       display_venue: International Conference on Learning Representations (ICLR)
       venue: International Conference on Learning Representations (ICLR), 2027.
       type: Conference
-      status: Accepted
+      status: Conditionally accepted
 
 - year: 2026
   papers:
