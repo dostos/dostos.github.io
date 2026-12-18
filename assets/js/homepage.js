@@ -246,7 +246,7 @@
       const papers = [...year.querySelectorAll("[data-paper-type]")];
       for (const paper of papers) {
         paper.hidden = (filter !== "all" && paper.dataset.paperType !== filter) ||
-          (theme !== "all" && paper.dataset.paperTheme !== theme);
+          (theme !== "all" && !paper.dataset.paperThemes.split(" ").includes(theme));
         if (!paper.hidden) count += 1;
       }
       year.hidden = papers.every(paper => paper.hidden);

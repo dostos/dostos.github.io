@@ -1,7 +1,7 @@
 - year: 2027
   papers:
     - title: "Proxemic Preservation: A Framework for Presence Translation Across Spaces"
-      theme: presence
+      themes: [presence]
       authors: <strong>Jingyu Lee</strong>, Jinmyeong Kim, Dongho Han, Youngki Lee
       venue_short: CHI
       display_venue: "ACM Conference on Human Factors in Computing Systems (CHI)"
@@ -11,7 +11,7 @@
       status: Conditionally accepted
 
     - title: "Midas Atelier: Exploring Design Strategies for Mitigating Open-Ended Interaction Errors in AI-Driven VR Games"
-      theme: interaction
+      themes: [interaction]
       authors: Minji Kim, <strong>Jingyu Lee</strong>, Youngki Lee
       venue_short: CHI
       display_venue: "ACM Conference on Human Factors in Computing Systems (CHI)"
@@ -21,7 +21,7 @@
       status: Conditionally accepted
 
     - title: "Grasp-Informed Object Pose Estimation under Hand Occlusion"
-      theme: interaction
+      themes: [interaction]
       authors: Jinmyeong Kim, Junbyung Park, <strong>Jingyu Lee</strong>, Youngki Lee
       venue_short: ICLR
       display_venue: International Conference on Learning Representations (ICLR)
@@ -32,7 +32,7 @@
 - year: 2026
   papers:
     - title: "SpatialBlend: Relational Reconstruction for Cross-Space Presence in Heterogeneous Spaces"
-      theme: presence
+      themes: [presence]
       authors: <strong>Jingyu Lee</strong>, Dongho Han, Jinmyeong Kim, Youngki Lee
       venue_short: UIST
       display_venue: "ACM Symposium on User Interface Software and Technology (UIST)"
@@ -70,7 +70,7 @@
       award_url: https://uist.acm.org/2026/awards/#student-innovation-contest
 
     - title: "How Physics Fidelity Shapes Perceived Plausibility in Mixed Reality: A Case Study of Bounce Behavior"
-      theme: interaction
+      themes: [interaction]
       authors: Hyunsoo Kim, <strong>Jingyu Lee</strong>, Rajesh Balan, Youngki Lee
       doi: 10.1109/TVCG.2026.3747532
       venue_short: TVCG
@@ -89,7 +89,7 @@
 }"
 
     - title: "Probing Ambient Co-Presence as Social Infrastructure: First Encounters with Connected Rooms"
-      theme: presence
+      themes: [presence]
       authors: <strong>Jingyu Lee</strong>, Youngki Lee
       venue_short: SocialSys
       display_venue: "International Workshop on Social Infrastructure Systems (SocialSys)"
@@ -127,7 +127,7 @@
 }"
 
     - title: "Maestro: The Analysis-Simulation Integrated Framework for Mixed Reality"
-      theme: systems
+      themes: [interaction, infrastructure]
       authors: <strong>Jingyu Lee</strong>, Hyunsoo Kim, Minjae Kim, Byung-Gon Chun, and Youngki Lee
       venue_short: MobiSys
       display_venue: "ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)"
@@ -149,7 +149,7 @@
 - year: 2022
   papers:
     - title: "Band: Coordinated Multi-DNN Inference on Heterogeneous Mobile Processors"
-      theme: systems
+      themes: [infrastructure]
       authors: Joo Seong Jeong*, <strong>Jingyu Lee*</strong>, Donghyun Kim, Changmin Jeon, Changjin Jeong, Youngki Lee, and Byung-Gon Chun
       venue_short: MobiSys
       display_venue: "ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)"
@@ -193,7 +193,7 @@
 }"
 
     - title: "ParallelFusion: Towards Maximum Utilization of Mobile GPU for DNN Inference"
-      theme: systems
+      themes: [infrastructure]
       authors: <strong>Jingyu Lee</strong>, Yunxin Liu, Youngki Lee
       venue_short: EMDL
       display_venue: "International Workshop on Embedded and Mobile Deep Learning (EMDL)"
