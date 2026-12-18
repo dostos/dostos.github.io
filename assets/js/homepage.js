@@ -1,6 +1,8 @@
 (() => {
   const home = document.getElementById("jl-homepage-two-column");
   const filters = [...home.querySelectorAll("[data-filter]")];
+  const themeFilters = [...home.querySelectorAll("[data-theme-filter]")];
+  const empty = home.querySelector("[data-filter-empty]");
   const years = [...home.querySelectorAll("[data-year-group]")];
   const status = home.querySelector("[data-filter-status]");
 
@@ -172,7 +174,7 @@
   function revealPaper(hash = location.hash) {
     const paper = document.getElementById(hash.slice(1));
     if (!paper?.matches(".jl-entry[id]")) return;
-    if (paper.hidden || paper.closest("[hidden]")) filterPublications("all",true);
+    if (paper.hidden || paper.closest("[hidden]")) filterPublications("all", "all");
     paper.focus({preventScroll:true});
     paper.scrollIntoView({block:"start"});
   }
@@ -181,7 +183,7 @@
     const paperLink = event.target.closest('a[href^="#paper-"]');
     if (!paperLink) return;
     const paper = document.getElementById(paperLink.hash.slice(1));
-    if (paper?.closest("[hidden]")) filterPublications("all",true);
+    if (paper?.closest("[hidden]")) filterPublications("all", "all");
     if (location.hash === paperLink.hash) revealPaper(paperLink.hash);
   });
   window.addEventListener("hashchange", () => revealPaper());
@@ -236,21 +238,28 @@
     syncPlayback();
   });
 
-  function filterPublications(filter, announce = false) {
+  function filterPublications(filter, theme) {
     let count = 0;
     filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+    themeFilters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeFilter === theme)));
     for (const year of years) {
       const papers = [...year.querySelectorAll("[data-paper-type]")];
       for (const paper of papers) {
-        paper.hidden = filter !== "all" && paper.dataset.paperType !== filter;
+        paper.hidden = (filter !== "all" && paper.dataset.paperType !== filter) ||
+          (theme !== "all" && paper.dataset.paperTheme !== theme);
         if (!paper.hidden) count += 1;
       }
       year.hidden = papers.every(paper => paper.hidden);
     }
-    if (announce) status.textContent = count === 1 ? "1 publication shown." : count + " publications shown.";
+    empty.hidden = count > 0;
+    status.textContent = !count ? empty.textContent : count === 1 ? "1 publication shown." : count + " publications shown.";
   }
 
-  filters.forEach(button => button.addEventListener("click", () => filterPublications(button.dataset.filter, true)));
+  const active = button => button.getAttribute("aria-pressed") === "true";
+  filters.forEach(button => button.addEventListener("click", () =>
+    filterPublications(button.dataset.filter, themeFilters.find(active).dataset.themeFilter)));
+  themeFilters.forEach(button => button.addEventListener("click", () =>
+    filterPublications(filters.find(active).dataset.filter, button.dataset.themeFilter)));
   revealPaper();
   measureStops();
 

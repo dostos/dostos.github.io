@@ -4,7 +4,7 @@
 {% endif %}
 {% assign name = pub.title | split: ':' | first %}
 {% assign paper_id = pub.anchor | default: pub.project %}
-<article class="jl-entry" data-paper-type="{{ kind }}"
+<article class="jl-entry" data-paper-type="{{ kind }}" data-paper-theme="{{ pub.theme | escape }}"
     {% if paper_id %}id="paper-{{ paper_id }}" tabindex="-1" aria-labelledby="title-{{ paper_id }}"{% endif %}>
   <div id="pub-{{ pub.title | slugify }}">
     <h4 {% if paper_id %}id="title-{{ paper_id }}"{% endif %}>{{ pub.title | escape }}</h4>

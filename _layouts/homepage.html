@@ -29,6 +29,7 @@
     <symbol id="jl-mark-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"></path></symbol>
     <symbol id="jl-paper-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="jl-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    {% include research-icons.svg %}
     </defs></svg>
   <div class="jl-mobile-bar">
     <a href="#profile" aria-label="Jingyu Lee, back to top">Jingyu Lee</a>
@@ -98,6 +99,13 @@
           <button type="button" class="cursor-interaction" data-filter="full" aria-pressed="false">Full Papers</button>
           <button type="button" class="cursor-interaction" data-filter="short" aria-pressed="false">Short Papers &amp; Workshops</button>
         </div>
+        <div class="jl-filters jl-theme-filters" role="group" aria-label="Filter publications by theme">
+          <button type="button" class="cursor-interaction" data-theme-filter="all" aria-pressed="true">All themes</button>
+          <button type="button" class="cursor-interaction" data-theme-filter="interaction" aria-pressed="false"><svg class="jl-theme-icon" aria-hidden="true"><use href="#jl-theme-interaction"></use></svg>Spatial interaction</button>
+          <button type="button" class="cursor-interaction" data-theme-filter="presence" aria-pressed="false"><svg class="jl-theme-icon" aria-hidden="true"><use href="#jl-theme-presence"></use></svg>Spatial telepresence</button>
+          <button type="button" class="cursor-interaction" data-theme-filter="systems" aria-pressed="false"><svg class="jl-theme-icon" aria-hidden="true"><use href="#jl-theme-systems"></use></svg>XR systems</button>
+        </div>
+        <p class="jl-meta" data-filter-empty aria-hidden="true" hidden>No publications match both filters.</p>
         <span class="jl-visually-hidden" role="status" data-filter-status></span>
         {% for group in site.data.publications %}
         <section data-year-group id="year-{{ group.year }}" aria-label="{{ group.year }} publications">
