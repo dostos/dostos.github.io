@@ -8,7 +8,7 @@
       provider: ACM
       venue: ACM Conference on Human Factors in Computing Systems (CHI), 2027.
       type: Conference
-      status: Conditionally accepted
+      status: To appear
 
     - title: "Midas Atelier: Exploring Design Strategies for Mitigating Open-Ended Interaction Errors in AI-Driven VR Games"
       themes: [interaction]
@@ -18,7 +18,7 @@
       provider: ACM
       venue: ACM Conference on Human Factors in Computing Systems (CHI), 2027.
       type: Conference
-      status: Conditionally accepted
+      status: To appear
 
     - title: "Grasp-Informed Object Pose Estimation under Hand Occlusion"
       themes: [interaction]
@@ -27,7 +27,7 @@
       display_venue: International Conference on Learning Representations (ICLR)
       venue: International Conference on Learning Representations (ICLR), 2027.
       type: Conference
-      status: Conditionally accepted
+      status: To appear
 
 - year: 2026
   papers:
