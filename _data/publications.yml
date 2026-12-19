@@ -109,11 +109,11 @@
 - year: 2024
   papers:
     - title: "Logan: Loss-tolerant Live Video Analytics System"
-      authors: Kichang Yang, Minkyung Jeong, Juheon Yi, <strong>Jingyu Lee</strong>, Kyungsoo Park, Youngki Lee
+      authors: Kichang Yang, Minkyung Jeong, Juheon Yi, <strong>Jingyu Lee</strong>, KyoungSoo Park, Youngki Lee
       venue_short: MobiCom
       display_venue: "ACM International Conference on Mobile Computing and Networking (MobiCom)"
       provider: ACM
-      venue: Proceedings of the 31st Annual International Conference on Mobile Computing and Networking, 2024.
+      venue: Proceedings of the 30th Annual International Conference on Mobile Computing and Networking, 2024.
       type: Conference
       image: ./assets/img/mobicom24.png
       pdf: https://dl.acm.org/doi/pdf/10.1145/3636534.3690695

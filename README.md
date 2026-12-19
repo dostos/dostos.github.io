@@ -35,9 +35,7 @@ A devcontainer is included in `.devcontainer/`.
 
 Pushing to `main` runs [`.github/workflows/jekyll.yml`](.github/workflows/jekyll.yml),
 which builds the site and deploys it to GitHub Pages under the custom domain
-in [`CNAME`](CNAME). `publish.sh` is an older manual path that force-pushes
-a local build to the `master` branch of `dostos/dostos.github.io`; it does not match the
-workflow's `main` trigger and is not part of the current deployment.
+in [`CNAME`](CNAME).
 
 ## Credits
 
